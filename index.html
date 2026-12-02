@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ՎարորդիՏուն․am</title>
+    <title>varorditun․am</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="harcer.js"></script>
@@ -15,7 +15,7 @@
     <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <script defer src="firebase-auth.js"></script>
     <script defer src="script.js"></script>
-    <link rel="icon" href="images/logo-removebg-preview.png" type="image/png">
+    <link rel="icon" href="images/image.png" type="image/png">
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
@@ -169,6 +169,10 @@
                     <button type="button" onclick="registerUser()"
                         class="rounded-xl border border-neon-500/40 bg-neon-500/10 px-4 py-3 font-bold text-neon-400 hover:bg-neon-500/20">Գրանցվել</button>
                 </div>
+                <button type="button" onclick="requestPasswordReset()"
+                    class="w-full py-2 text-sm font-semibold text-neon-400 hover:text-neon-300">
+                    Մոռացե՞լ եք գաղտնաբառը
+                </button>
             </form>
             <p id="auth-sync-status" class="text-xs text-gray-500" aria-live="polite"></p>
         </div>

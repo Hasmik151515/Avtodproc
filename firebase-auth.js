@@ -487,6 +487,59 @@ if (mobileTeacherNav) {
         }
     };
 
+    window.requestPasswordReset = async function () {
+        if (!auth) {
+            return showConfigurationHelp();
+        }
+
+        const emailInput = document.getElementById('auth-email');
+        const email = emailInput.value.trim().toLowerCase();
+
+        if (!emailInput.checkValidity()) {
+            showAuthMessage('Մուտքագրեք վավեր էլ․ փոստի հասցե։', true);
+            return;
+        }
+
+        const confirmationMessage =
+            'Եթե այս հասցեով հաշիվ կա, գաղտնաբառի վերականգնման հղումը կուղարկվի ձեր էլ․ փոստին։ Նամակում կկարողանաք սահմանել նոր գաղտնաբառ։ Ստուգեք նաև Spam պանակը։';
+
+        try {
+            await auth.sendPasswordResetEmail(email);
+            showAuthMessage(confirmationMessage);
+        } catch (error) {
+            console.error('Could not send password reset email:', error);
+
+            if (
+                error.code === 'auth/user-not-found' ||
+                error.code === 'auth/user-disabled'
+            ) {
+                showAuthMessage(confirmationMessage);
+                return;
+            }
+
+            let message;
+
+            switch (error.code) {
+                case 'auth/invalid-email':
+                    message = 'Էլ․ փոստի հասցեն վավեր չէ։ Ստուգեք մուտքագրումը։';
+                    break;
+                case 'auth/too-many-requests':
+                    message = 'Շատ հարցումներ են ուղարկվել կարճ ժամանակում։ Փորձեք ավելի ուշ։';
+                    break;
+                case 'auth/operation-not-allowed':
+                    message = 'Firebase նախագծում գաղտնաբառի վերականգնումը միացված չէ։';
+                    break;
+                case 'auth/network-request-failed':
+                    message = 'Ցանցային կապը խափանվեց։ Ստուգեք ինտերնետը և փորձեք կրկին։';
+                    break;
+                default:
+                    message = 'Վերականգնման նամակը չհաջողվեց ուղարկել։ Փորձեք ավելի ուշ։';
+            }
+
+            showAuthMessage(message, true);
+        }
+    };
+
     window.signOutUser = async function () {
         if (!auth || !currentUser) return;
 
