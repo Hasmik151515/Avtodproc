@@ -1,8 +1,13 @@
+
 {
   "hosting": {
     "public": ".",
     "ignore": [
       "firebase.json",
+      "firestore.rules",
+      "supabase-schema.sql",
+      "package.json",
+      "package-lock.json",
       "**/.*",
       "**/node_modules/**"
     ]
