@@ -1515,6 +1515,50 @@ function restartColorTest() {
     startColorTest(activeColorTestIndex);
 }
 
+function initTestimonialsSlider() {
+    const track = document.getElementById('testimonials-track');
+    const previousButton = document.getElementById('testimonial-previous');
+    const nextButton = document.getElementById('testimonial-next');
+    const status = document.getElementById('testimonial-slide-status');
+    if (!track || !previousButton || !nextButton || !status) return;
+
+    const slides = Array.from(track.children);
+    const indicators = Array.from(document.querySelectorAll('.testimonial-indicator'));
+    if (!slides.length || indicators.length !== slides.length) return;
+
+    let activeIndex = 0;
+    const showSlide = index => {
+        activeIndex = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${activeIndex * 100}%)`;
+        let reviewCount = 0;
+        slides.forEach((slide, slideIndex) => {
+            slide.setAttribute('aria-hidden', String(slideIndex !== activeIndex));
+            if (slideIndex < activeIndex) reviewCount += slide.children.length;
+        });
+        indicators.forEach((indicator, indicatorIndex) => {
+            const isActive = indicatorIndex === activeIndex;
+            indicator.setAttribute('aria-pressed', String(isActive));
+            indicator.classList.toggle('bg-neon-400', isActive);
+            indicator.classList.toggle('bg-gray-600', !isActive);
+        });
+        const firstReview = reviewCount + 1;
+        const lastReview = reviewCount + slides[activeIndex].children.length;
+        status.textContent = `Կարծիքներ ${firstReview}–${lastReview} / ${slides.reduce(
+            (total, slide) => total + slide.children.length,
+            0
+        )}`;
+    };
+
+    previousButton.addEventListener('click', () => showSlide(activeIndex - 1));
+    nextButton.addEventListener('click', () => showSlide(activeIndex + 1));
+    indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', () => showSlide(index));
+    });
+    showSlide(activeIndex);
+}
+
+initTestimonialsSlider();
+
 // --- Tests Engine (60 tests, 20 questions) ---
 window.addEventListener('load', function () {
     initTestsGrid();
