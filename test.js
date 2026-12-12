@@ -13199,6 +13199,7 @@ let currentTestId = null;
 let currentQuestionsList = [];
 let currentQuestionIndex = 0;
 let userSelectedAnswers = {};
+const preloadedTestImageUrls = new Set();
 
 let testTimerInterval = null;
 let timeRemainingSeconds = 30 * 60; // 30 րոպե
@@ -13543,6 +13544,16 @@ function updateTimerDisplay() {
     }
 }
 
+function preloadNextQuestionImage() {
+    const imageUrl = currentQuestionsList[currentQuestionIndex + 1]?.image;
+    if (!imageUrl || preloadedTestImageUrls.has(imageUrl)) return;
+
+    const image = new Image();
+    image.fetchPriority = 'low';
+    image.src = imageUrl;
+    preloadedTestImageUrls.add(imageUrl);
+}
+
 // Հարցի ցուցադրում
 function renderQuestion() {
     const q = currentQuestionsList[currentQuestionIndex];
@@ -13568,10 +13579,11 @@ function renderQuestion() {
     const svgGraphic = document.getElementById('question-svg-graphic');
     if (q.image && q.image.trim() !== "") {
         imageContainer.classList.remove('hidden');
-        svgGraphic.innerHTML = `<img src="${q.image}" alt="Հարցի նկար" class="block max-h-[65vh] w-full object-contain rounded-xl">`;
+        svgGraphic.innerHTML = `<img src="${q.image}" alt="Հարցի նկար" decoding="async" fetchpriority="high" class="block max-h-[65vh] w-full object-contain rounded-xl">`;
     } else {
         imageContainer.classList.add('hidden');
     }
+    preloadNextQuestionImage();
 
     // Պատասխանների տարբերակներ (7 հատ)
     const optionsContainer = document.getElementById('options-container');
