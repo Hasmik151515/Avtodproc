@@ -100,8 +100,8 @@
                         </button>
                     </div>
                 </details>
-                <button onclick="switchTab('teacher-dashboard'); toggleMobileMenu();"
-                    id="mobile-teacher-dashboard-nav"
+                <button onclick="switchTab('teacher-dashboard')"
+                    id="teacher-dashboard-nav"
                     class="hidden w-auto inline-flex text-left px-3 py-1.5 rounded-lg font-bold text-neon-400 hover:bg-neon-500/10 text-sm">
                     Ուսուցիչ
                 </button>
@@ -171,6 +171,10 @@
             <button onclick="switchTab('about'); toggleMobileMenu();"
                 class="block w-full text-left px-4 py-2 rounded-lg font-medium text-gray-200 hover:bg-neon-500/10 hover:text-neon-400 text-sm">Մեր
                 մասին</button>
+            <button id="mobile-teacher-dashboard-nav" onclick="switchTab('teacher-dashboard'); toggleMobileMenu();"
+                class="hidden w-full text-left px-4 py-2 rounded-lg font-bold text-neon-400 hover:bg-neon-500/10 text-sm">
+                Ուսուցիչ
+            </button>
             <details class="rounded-xl border border-gray-700">
                 <summary class="cursor-pointer rounded-xl px-4 py-2 text-sm font-medium text-gray-200 hover:text-neon-400">
                     Ավելին
