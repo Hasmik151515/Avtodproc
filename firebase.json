@@ -1,5 +1,9 @@
 
 {
+  "functions": {
+    "source": "functions",
+    "runtime": "nodejs22"
+  },
   "hosting": {
     "public": ".",
     "ignore": [
@@ -8,6 +12,7 @@
       "supabase-schema.sql",
       "package.json",
       "package-lock.json",
+      "functions/**",
       "**/.*",
       "**/node_modules/**"
     ]

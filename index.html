@@ -29,6 +29,7 @@
     <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
     <script defer src="firebase-auth.js"></script>
     <script defer src="script.js"></script>
     <link rel="icon" href="images/image.png" type="image/png">
@@ -369,7 +370,7 @@
                             <div class="text-xs sm:text-sm text-gray-400 font-medium">Պաշտոնական թեստ</div>
                         </div>
                         <div>
-                            <div class="text-2xl sm:text-3xl font-extrabold text-neon-400">1100+</div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-neon-400">1050</div>
                             <div class="text-xs sm:text-sm text-gray-400 font-medium">Ակտուալ հարց</div>
                         </div>
                         <div>
@@ -443,7 +444,7 @@
                             <div class="text-3xl font-extrabold text-neon-400 pt-2">65,000 <span
                                     class="text-sm font-normal text-gray-400">դրամ</span></div>
                             <ul class="space-y-3 text-sm text-gray-300 pt-4 border-t border-gray-800">
-                                <li>Տեսական դասընթաց</li>
+                                <li>Տեսական դասընթաց`ընդհանուր 12 դաս</li>
                                 <li>10 ժամ գործնական վարում</li>
                             </ul>
                         </div>
@@ -456,7 +457,7 @@
                                 class="inline-block px-3 py-1 rounded-lg bg-gray-800 text-gray-300 text-xs font-bold uppercase">
                                 ԱՌԱՆՁԻՆ</div>
                             <h3 class="text-2xl font-extrabold text-white">Գործնական վարում</h3>
-                            <div class="text-3xl font-extrabold text-neon-400 pt-2">4,500 <span
+                            <div class="text-3xl font-extrabold text-neon-400 pt-2">5000 <span
                                     class="text-sm font-normal text-gray-400">դրամ / ժամ</span></div>
                         </div>
                     </div>
@@ -1217,6 +1218,15 @@
                                 <span class="mt-0.5 block text-sm font-bold text-gray-200">094 984 198</span>
                             </span>
                         </a>
+                        <a href="tel:+37493199449"
+                            class="flex items-center gap-4 rounded-2xl border border-gray-800 bg-black/20 p-4 transition hover:border-neon-500/40">
+                            <span
+                                class="flex h-10 w-10 items-center justify-center rounded-xl bg-neon-500/10 text-lg text-neon-400">📞</span>
+                            <span>
+                                <span class="block text-xs text-gray-500">Հեռախոսահամար</span>
+                                <span class="mt-0.5 block text-sm font-bold text-gray-200">093 199 449</span>
+                            </span>
+                        </a>
                         <a href="https://www.google.com/maps/search/?api=1&query=%D4%B1%D6%80%D5%A1%D6%80%D5%A1%D5%BF%D5%AB%20%D5%B4%D5%A1%D6%80%D5%A6%2C%20%D6%84%D5%A1%D5%B2%D5%A1%D6%84%20%D4%B1%D6%80%D5%A1%D6%80%D5%A1%D5%BF%2C%20%D5%87%D5%A1%D5%B0%D5%B8%D6%82%D5%B4%D5%B5%D5%A1%D5%B6%20%D6%83%D5%B8%D5%B2%D5%B8%D6%81%2033%2F6"
                             target="_blank" rel="noopener noreferrer"
                             class="inline-flex items-center gap-2 text-xs font-bold text-neon-400 transition hover:text-neon-300">
@@ -1251,11 +1261,11 @@
             <div class="space-y-6">
                 <div class="space-y-2 text-center">
                     <div class="text-xs font-bold uppercase tracking-[0.2em] text-neon-400">Մեր մասնագետները</div>
-                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Դասընթացավարների թիմը</h3>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Մեր դասընթացավարը</h3>
                     <p class="mx-auto max-w-2xl text-sm text-gray-400">Մասնագիտական աջակցություն տեսական և գործնական
                         դասընթացների ընթացքում։</p>
                 </div>
-                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div class="mx-auto grid w-full max-w-xl grid-cols-1 gap-6">
                     <article
                         class="group overflow-hidden rounded-3xl border border-gray-800 bg-cardBg shadow-xl transition hover:-translate-y-1 hover:border-neon-500/40">
                         <div
@@ -1268,32 +1278,12 @@
                                 ՄՏ
                             </div>
                             <span
-                                class="absolute bottom-4 rounded-full border border-neon-500/30 bg-black/40 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-neon-300">Տեսական
-                                դասընթաց</span>
+                                class="absolute bottom-4 rounded-full border border-neon-500/30 bg-black/40 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-neon-300">Տեսական և գործնական
+                                դասընթացներ</span>
                         </div>
                         <div class="space-y-2 p-6 text-center">
                             <h4 class="text-xl font-extrabold text-white">Մարինա Տոնիկյան</h4>
-                            <p class="text-sm text-gray-400">Տեսական դասընթացավար</p>
-                        </div>
-                    </article>
-                    <article
-                        class="group overflow-hidden rounded-3xl border border-gray-800 bg-cardBg shadow-xl transition hover:-translate-y-1 hover:border-neon-500/40">
-                        <div
-                            class="relative flex h-64 items-center justify-center overflow-hidden bg-gradient-to-br from-emerald-500/20 via-emerald-950 to-gray-950">
-                            <div
-                                class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(74,222,128,0.2),transparent_60%)]">
-                            </div>
-                            <div
-                                class="relative flex h-36 w-36 items-center justify-center rounded-full border-4 border-neon-400/40 bg-gray-900/80 text-4xl font-extrabold text-neon-400 shadow-2xl shadow-neon-500/10">
-                                ԱԽ
-                            </div>
-                            <span
-                                class="absolute bottom-4 rounded-full border border-neon-500/30 bg-black/40 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-neon-300">Գործնական
-                                դասընթաց</span>
-                        </div>
-                        <div class="space-y-2 p-6 text-center">
-                            <h4 class="text-xl font-extrabold text-white">Անի Խաչատրյան</h4>
-                            <p class="text-sm text-gray-400">Գործնական դասընթացավար</p>
+                            <p class="text-sm text-gray-400">Տեսական և գործնական դասընթացավար</p>
                             <div
                                 class="inline-flex items-center gap-2 rounded-full border border-gray-700 bg-black/30 px-3 py-1.5 text-xs text-gray-300">
                                 <span class="text-neon-400">Մեքենա՝</span> Ford Focus
@@ -1353,6 +1343,14 @@
                                 d="M5 4h4l2 5-2.5 1.5a15 15 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
                         </svg>
                         <span>+374 94 984 198</span>
+                    </a>
+                    <a href="tel:+37493199449" class="flex items-center gap-3 transition hover:text-neon-400">
+                        <svg aria-hidden="true" class="h-5 w-5 shrink-0 text-neon-400" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M5 4h4l2 5-2.5 1.5a15 15 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+                        </svg>
+                        <span>+374 93 199 449</span>
                     </a>
                 </address>
                 <div class="mt-4 flex items-center gap-3">

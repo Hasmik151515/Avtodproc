@@ -38,9 +38,17 @@ function closeAccountMenu() {
 document.addEventListener('click', event => {
     const menu = document.getElementById('auth-account-menu');
     if (menu && !menu.contains(event.target)) closeAccountMenu();
+
+    document.querySelectorAll('header details[open]').forEach(dropdown => {
+        if (!dropdown.contains(event.target)) dropdown.open = false;
+    });
 });
 
 function switchTab(tabId) {
+    document.querySelectorAll('header details[open]').forEach(dropdown => {
+        dropdown.open = false;
+    });
+
     const targetTabId = tabId === 'pricing' ? 'home' : tabId;
     const currentSection = document.querySelector('.tab-section:not(.hidden)');
     if (currentSection && currentSection.id === 'section-tests' && targetTabId !== 'tests' &&
@@ -445,6 +453,21 @@ window.getRoadSignEntries = function () {
     return roadSignsData.map(({ code, title }) => ({ code, title }));
 };
 
+function getRoadSignExplanation(sign) {
+    const explanations = {
+        warning: `Նախազգուշացնում է «${sign.title}» վտանգի կամ ճանապարհի առանձնահատկության մասին։ Մոտեցեք զգուշությամբ և ընտրեք անվտանգ արագություն։`,
+        priority: `Սահմանում է «${sign.title}» առավելության կամ ճանապարհը զիջելու կարգը։ Հետևեք նշանին և հաշվի առեք մյուս մասնակիցներին։`,
+        prohibitory: `«${sign.title}» նշանը սահմանափակում կամ արգելում է նշանի վրա նշված երթևեկությունը կամ գործողությունը։`,
+        mandatory: `«${sign.title}» նշանը ցույց է տալիս վարորդի համար պարտադիր երթևեկության ուղղությունը կամ կարգը։`,
+        special: `«${sign.title}» նշանը սահմանում է ճանապարհի կամ երթևեկության հատուկ ռեժիմը։`,
+        information: `«${sign.title}» նշանը տեղեկություն է տալիս ճանապարհի, ուղղության կամ երթևեկության կազմակերպման մասին։`,
+        service: `«${sign.title}» նշանը տեղեկացնում է ճանապարհին հասանելի ծառայության կամ օբյեկտի մասին։`,
+        supplementary: `«${sign.title}» լրացուցիչ ցուցանակը հստակեցնում է այն նշանի ազդեցությունը, որի հետ տեղադրված է։`,
+        recognition: `«${sign.title}» նշանը տեղեկացնում է տրանսպորտային միջոցի ճանաչման կամ առանձնահատկության մասին։`
+    };
+    return explanations[sign.cat] || `Նշանի նշանակությունը՝ ${sign.title}։`;
+}
+
 window.showRoadSignByCode = function (code) {
     const sign = roadSignsData.find(item => item.code === code);
     if (!sign) {
@@ -485,7 +508,12 @@ window.showRoadSignByCode = function (code) {
             fallback.classList.remove('hidden');
         });
         imageBox.append(image, fallback);
+
+        const description = document.createElement('p');
+        description.id = 'road-sign-preview-description';
+        description.className = 'text-sm leading-relaxed text-gray-300';
         content.append(heading, imageBox);
+        content.append(description);
         dialog.appendChild(content);
         dialog.addEventListener('click', event => {
             if (event.target === dialog) dialog.close();
@@ -497,6 +525,7 @@ window.showRoadSignByCode = function (code) {
     const image = document.getElementById('road-sign-preview-image');
     const fallback = document.getElementById('road-sign-preview-fallback');
     title.textContent = `${sign.code}. ${sign.title}`;
+    document.getElementById('road-sign-preview-description').textContent = getRoadSignExplanation(sign);
     image.classList.remove('hidden');
     fallback.classList.add('hidden');
     fallback.textContent = sign.code;
@@ -529,6 +558,16 @@ function initRoadSigns(filter = activeSignCategory, searchQuery = '') {
     filtered.forEach(sign => {
         const card = document.createElement('article');
         card.className = 'group rounded-2xl border border-gray-800 bg-cardBg p-3 sm:p-4 shadow-lg transition duration-200 hover:-translate-y-1 hover:border-neon-500/50 hover:shadow-neon-500/5';
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `${sign.code}. ${sign.title}՝ բացել տեղեկությունը`);
+        card.addEventListener('click', () => window.showRoadSignByCode(sign.code));
+        card.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                window.showRoadSignByCode(sign.code);
+            }
+        });
 
         const heading = document.createElement('div');
         heading.className = 'flex items-center justify-between gap-2';

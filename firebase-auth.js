@@ -9,11 +9,70 @@
 
     let auth = null;
     let database = null;
+    let functions = null;
     let currentUser = null;
+    let accountExpiryTimer = null;
     let authFlowInProgress = false;
     let pendingAttempt = null;
     let attemptSaveTimer = null;
     let cloudWriteQueue = Promise.resolve();
+
+    function getAccountExpiry(user) {
+        const createdAt = new Date(user.metadata.creationTime);
+        const day = createdAt.getUTCDate();
+        createdAt.setUTCDate(1);
+        createdAt.setUTCMonth(createdAt.getUTCMonth() + 1);
+        const lastDay = new Date(Date.UTC(
+            createdAt.getUTCFullYear(), createdAt.getUTCMonth() + 1, 0
+        )).getUTCDate();
+        createdAt.setUTCDate(Math.min(day, lastDay));
+        return createdAt.getTime();
+    }
+
+    function clearExpiredUserLocalData(uid) {
+        try {
+            localStorage.removeItem(`avtodproc_test_progress_state:${uid}`);
+            localStorage.removeItem(`avtodproc_test_history:${uid}`);
+        } catch (error) {
+            console.warn('Could not clear expired local account data:', error);
+        }
+    }
+
+    async function expireAccount(user) {
+        if (!user || !currentUser || currentUser.uid !== user.uid) return;
+        if (accountExpiryTimer) {
+            clearTimeout(accountExpiryTimer);
+            accountExpiryTimer = null;
+        }
+
+        try {
+            if (functions) {
+                await functions.httpsCallable('expireOwnAccount')();
+            }
+        } catch (error) {
+            console.error('Could not delete expired Firebase account:', error);
+        } finally {
+            clearExpiredUserLocalData(user.uid);
+            showAuthMessage('Հաշվի մեկամսյա ժամկետը լրացել է․ տվյալները մաքրվում են, և դուք դուրս եք եկել հաշվից։', true);
+            try {
+                await auth.signOut();
+            } catch (error) {
+                console.error('Could not sign out expired account:', error);
+            }
+        }
+    }
+
+    function scheduleAccountExpiry(user) {
+        if (accountExpiryTimer) clearTimeout(accountExpiryTimer);
+        accountExpiryTimer = null;
+        const expiresAt = getAccountExpiry(user);
+        const remaining = expiresAt - Date.now();
+        if (remaining <= 0) {
+            expireAccount(user);
+            return;
+        }
+        accountExpiryTimer = setTimeout(() => expireAccount(user), remaining);
+    }
 
     // Փորձնական ուսուցչի մեյլ
 const TEACHER_EMAIL = 'malu.tonikyan@mail.ru';
@@ -311,6 +370,8 @@ if (mobileTeacherNav) {
 
     async function applyUser(nextUser) {
         if (nextUser && !nextUser.emailVerified) {
+            if (accountExpiryTimer) clearTimeout(accountExpiryTimer);
+            accountExpiryTimer = null;
             currentUser = null;
             window.currentProgressUserId = null;
 
@@ -329,6 +390,14 @@ if (mobileTeacherNav) {
             return;
         }
 
+        if (nextUser && Date.now() >= getAccountExpiry(nextUser)) {
+            currentUser = nextUser;
+            window.currentProgressUserId = nextUser.uid;
+            setSignedInControls(null);
+            await expireAccount(nextUser);
+            return;
+        }
+
         const oldUserId = currentUser ? currentUser.uid : null;
         const nextUserId = nextUser ? nextUser.uid : null;
 
@@ -336,6 +405,12 @@ if (mobileTeacherNav) {
 
         currentUser = nextUser;
         window.currentProgressUserId = nextUserId;
+
+        if (nextUser) scheduleAccountExpiry(nextUser);
+        else if (accountExpiryTimer) {
+            clearTimeout(accountExpiryTimer);
+            accountExpiryTimer = null;
+        }
 
         setSignedInControls(nextUser);
 
@@ -470,7 +545,7 @@ if (mobileTeacherNav) {
                 await credential.user.sendEmailVerification();
 
                 showAuthMessage(
-                    'Հաստատման հղում ուղարկեցինք ձեր էլ․ փոստին։ Բացեք նամակը և հաստատեք հասցեն, հետո վերադարձեք ու մուտք գործեք։ Ստուգեք նաև Spam պանակը։'
+                    'Հաստատման հղում ուղարկեցինք ձեր էլ․ փոստին։ Բացեք նամակը և հաստատեք հասցեն, հետո վերադարձեք ու մուտք գործեք։ Ստուգեք նաև Spam պանակը։ Հաշիվն ու դրա տվյալներն ավտոմատ կջնջվեն գրանցումից մեկ օրացուցային ամիս անց։'
                 );
             } finally {
                 await auth.signOut();
@@ -659,6 +734,7 @@ if (mobileTeacherNav) {
 
             auth = app.auth();
             database = app.firestore();
+            functions = app.functions();
 
             window.testProgressAuthManaged = true;
             window.currentProgressUserId = null;
