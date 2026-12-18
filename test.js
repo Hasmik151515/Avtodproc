@@ -128,7 +128,10 @@ function finishTest() {
     });
 
     const passed = correctCount >= 18;
-    document.getElementById('result-score-number').innerText = `${correctCount}/20`;
+    const scoreNumber = document.getElementById('result-score-number');
+    scoreNumber.innerText = `${correctCount}/20`;
+    scoreNumber.classList.toggle('text-red-400', correctCount < 18);
+    scoreNumber.classList.toggle('text-neon-400', correctCount >= 18);
     document.getElementById('result-percentage').innerText = `${(correctCount / 20) * 100}%`;
 
     const badge = document.getElementById('result-pass-fail-badge');
@@ -6177,7 +6180,7 @@ const test28Database = [
             "Դեպի աջ՝ առաջին և երկրորդ անցումներով։"
         ],
         correct: 1,
-        image: "images/test27/19.jpg",
+        image: "images/test28/19.jpg",
         commentary: "Կարգավորողի ձեռքի դիրքը մեր մոտեցման համար թույլատրում է աջ ուղղությամբ շարժվել։ Նկարում աջ առաջին անցումն է, ուստի երթևեկությունը թույլատրվում է դեպի աջ՝ առաջին անցումով։"
     },
     {
@@ -8475,6 +8478,7 @@ const test39Database = [
             "Ոչ"
         ],
         correct: 2,
+        image: "images/test39/15.jpg",
         commentary: "Խաչմերուկում հետընթաց շարժումն արգելված է, նույնիսկ եթե այն հնարավոր է կատարել առանց մյուսներին խոչընդոտելու։ Հետևաբար հետընթացով հետադարձն այստեղ չի թույլատրվում։"
     },
     {
@@ -8672,6 +8676,7 @@ const test40Database = [
             "Ոչ"
         ],
         correct: 2,
+        image: "images/test40/14.jpg",
         commentary: "Նշված վայրում կանգառի արգելքը վերաբերում է բոլոր տրանսպորտային միջոցներին։ Մոտոցիկլ վարելը բացառություն չի ստեղծում, հետևաբար այնտեղ կանգառ կատարել չի կարելի։"
     },
     {
@@ -13020,9 +13025,9 @@ const test60Database = [
         image: "images/test13/8.jpg",
         q: "Այս նշանները պարտադրում են պահպանել առջևից ընթացողից հեռավորությունը",
         options: [
-            "Փոքր 70 մետրից 900 մետր հատվածում",
-            "Ավելի 70 մետրից 900 մետր հատվածում",
-            "70մ՝ 900 մետր հետո"
+            "մինչև 70մ հեռավորություն՝ 900մ երկարությամբ ճանապարհահատվածի վրա։",
+            "70մ-ից ոչ պակաս հեռավորություն՝ 900մ երկարությամբ ճանապարհահատվածի վրա։",
+            "70մ հեռավորություն՝ 900մ ճանապարհ անցնելուց հետո:"
         ],
         correct: 1,
                 commentary: "Նկարում 3.16 «Նվազագույն միջտարածության սահմանափակում» նշանն է՝ 8.2.1 «Ազդման գոտի» ցուցանակով։ Վարորդը պետք է պահպանի առջևից ընթացողից առնվազն 70 մ հեռավորություն, իսկ ցուցանակը ցույց է տալիս, որ պահանջը գործում է հաջորդ 900 մ-ի ընթացքում։ "
@@ -13254,6 +13259,17 @@ function getLatestTestScoreLabel(testId) {
     return Math.max(total - history.wrongAnswers, 0) + '/' + total;
 }
 
+function updateTestCardScore(testId) {
+    const scoreEl = document.getElementById('test-history-wrong-' + testId);
+    if (!scoreEl) return;
+    const history = getTestHistory(testId);
+    const total = allTestsDatabases[testId]?.length || 20;
+    const correctCount = Math.max(total - history.wrongAnswers, 0);
+    scoreEl.innerText = getLatestTestScoreLabel(testId);
+    scoreEl.classList.toggle('text-red-400', Boolean(history.lastResult) && correctCount < 18);
+    scoreEl.classList.toggle('text-neon-400', !history.lastResult || correctCount >= 18);
+}
+
 function updateTestHistoryDisplay(testId) {
     const history = getTestHistory(testId);
     const totalAttempts = history.passed + history.failed;
@@ -13264,14 +13280,12 @@ function updateTestHistoryDisplay(testId) {
     if (passedEl) passedEl.innerText = String(history.passed);
     if (failedEl) failedEl.innerText = String(history.failed);
     if (progressEl) { progressEl.style.width = passPercent + '%'; progressEl.setAttribute('aria-valuenow', String(passPercent)); }
-    const scoreEl = document.getElementById('test-history-wrong-' + testId);
-    if (scoreEl) scoreEl.innerText = getLatestTestScoreLabel(testId);
+    updateTestCardScore(testId);
 }
 
 function updateAllTestHistoryDisplays() {
     for (let testId = 1; testId <= 60; testId++) {
-        const scoreEl = document.getElementById('test-history-wrong-' + testId);
-        if (scoreEl) scoreEl.innerText = getLatestTestScoreLabel(testId);
+        updateTestCardScore(testId);
     }
     updateOverallTestProgress();
 }
@@ -13751,7 +13765,10 @@ function finishTest() {
     updateTestHistoryDisplay(currentTestId);
 
     // Լրացնում ենք արդյունքների դաշտերը
-    document.getElementById('result-score-number').innerText = `${correctCount}/${totalQuestions}`;
+    const scoreNumber = document.getElementById('result-score-number');
+    scoreNumber.innerText = `${correctCount}/${totalQuestions}`;
+    scoreNumber.classList.toggle('text-red-400', correctCount < 18);
+    scoreNumber.classList.toggle('text-neon-400', correctCount >= 18);
     document.getElementById('result-percentage').innerText = `${percentage}%`;
     document.getElementById('result-status-subtitle').innerText =
         `Ճիշտ պատասխաններ՝ ${correctCount}, սխալ պատասխաններ՝ ${wrongCount} (${totalQuestions} հարցից):`;
