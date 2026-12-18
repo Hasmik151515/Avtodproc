@@ -1192,8 +1192,8 @@ const group1Database = [
             "Միայն B",
             "Միայն A"
         ],
-        correct: 2,
-        commentary: "Նկարում 3.19 «Հետադարձն արգելվում է» նշանը սահմանափակում է հետագիծ B-ով կատարվող մանևրը։ A հետագծով հետադարձը կատարվում է նշանի ազդման գոտուց առաջ, հետևաբար թույլատրելի է միայն A-ն։ Ճիշտ պատասխան՝ «Միայն A»։"
+        correct: 0,
+        commentary:"Տվյալ նկարում չկա հետադարձը արգելող ճանապարհային նշան,հետևյալ դեպքում կարող ենք հետադարձ կատարել ցանկացած հետագծով։5.7.2.«Ելք դեպի միակողմ երթևեկությամբ ճանապարհ»"
     },
     {
         image: "images/group1/113.jpg",
@@ -11493,13 +11493,13 @@ const group10Database = [
     }
 ];
 const thematicGroups = [
-    { id: 1, title: "Խումբ N 1. Մանևրում, դասավորվածություն երթևեկելի մասում, երթևեկության առավելություն" },
-    { id: 2, title: "Խումբ N 2. ՀՀ օրենք «Ճանապարհային երթևեկության անվտանգության ապահովման մասին»" },
-    { id: 3, title: "Խումբ N 3. Տրանսպորտային միջոցների շահագործումն արգելող անսարքությունները և պայմանները" },
+    { id: 2, title: "Խումբ N 1. ՀՀ օրենք «Ճանապարհային երթևեկության անվտանգության ապահովման մասին»" },
+    { id: 3, title: "Խումբ N 2. Տրանսպորտային միջոցների շահագործումն արգելող անսարքությունները և պայմանները" },
+    { id: 1, title: "Խումբ N 3. Մանևրում, դասավորվածություն երթևեկելի մասում, երթևեկության առավելություն" },
     { id: 4, title: "Խումբ N 4. Ճանապարհային նշաններ և ճանապարհային գծանշումներ" },
-    { id: 5, title: "Խումբ N 5. Խաչմերուկ (նշաններով, առանց նշանների)" },
-    { id: 6, title: "Խումբ N 6. Խաչմերուկ (կարգավորող, լուսացույց)" },
-    { id: 7, title: "Խումբ N 7. Ճանապարհային գծանշում, կանգառ, կայանում" },
+    { id: 7, title: "Խումբ N 5. Ճանապարհային գծանշում, կանգառ, կայանում" },
+    { id: 5, title: "Խումբ N 6. Խաչմերուկ (նշաններով, առանց նշանների)" },
+    { id: 6, title: "Խումբ N 7. Խաչմերուկ (կարգավորող, լուսացույց)" },
     { id: 8, title: "Խումբ N 8. Արագություն, քարշակում, մարդկանց և բեռների փոխադրում" },
     { id: 9, title: "Խումբ N 9. Նախազգուշացնող ազդանշաններ, հատուկ ազդանշաններ, վազանց" },
     { id: 10, title: "Խումբ N 10. Երթևեկության մասնակիցների կյանքի անվտանգության և պատահարների դեպքում առաջին օգնության և ինքնօգնության քայլերի վերաբերյալ" }
@@ -11714,7 +11714,7 @@ function initThematicGroups() {
     if (!grid) return;
     updateThematicOverallProgress();
     grid.innerHTML = '';
-    thematicGroups.forEach(g => {
+    thematicGroups.forEach((g, index) => {
         const questions = getThematicQuestionsForGroup(g.id);
         const totalQuestions = questions.length;
         const progress = getThematicGroupProgress(g.id);
@@ -11730,7 +11730,7 @@ function initThematicGroups() {
         card.innerHTML = `
                     <div class="space-y-2">
                         <div class="w-10 h-10 rounded-xl bg-neon-500/10 group-hover:bg-neon-400 group-hover:text-black text-neon-400 font-extrabold flex items-center justify-center transition">
-                            ${g.id}
+                            ${index + 1}
                         </div>
                         <h3 class="text-base font-bold text-white group-hover:text-neon-400 transition">${g.title}</h3>
                     </div>
