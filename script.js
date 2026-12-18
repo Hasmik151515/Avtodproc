@@ -98,14 +98,14 @@ function showToast(title, message, isSuccess = true) {
 
 // --- Road Signs Catalog ---
 const signCategories = [
-    { id: 'warning', title: 'Նախազգուշացնող նշաններ', codes: '1.1 1.2 1.3.1 1.3.2 1.4.1 1.4.2 1.4.3 1.4.4 1.4.5 1.4.6 1.5 1.6 1.7 1.8 1.9 1.10 1.11.1 1.11.2 1.12.1 1.12.2 1.13 1.14 1.15 1.16 1.17 1.18 1.19 1.20.1 1.20.2 1.20.3 1.21 1.22 1.23 1.24 1.25 1.26 1.27 1.28 1.29 1.30 1.31 1.32 1.33 1.34.1 1.34.2 1.34.3 1.34.11 1.34.12 1.34.21 1.34.23 1.34.31' },
+    { id: 'warning', title: 'Նախազգուշացնող նշաններ', codes: '1.1 1.2 1.3.1 1.3.2 1.4.1 1.4.2 1.4.3 1.4.4 1.4.5 1.4.6 1.5 1.6 1.7 1.8 1.9 1.10 1.11.1 1.11.2 1.12.1 1.12.2 1.13 1.14 1.15 1.16 1.17 1.18 1.19 1.20.1 1.20.2 1.20.3 1.21 1.22 1.23 1.24 1.25 1.26 1.27 1.28 1.29 1.30 1.31 1.32 1.33 1.34.1 1.34.2 1.34.3' },
     { id: 'priority', title: 'Առավելության նշաններ', codes: '2.1 2.2 2.3.1 2.3.2 2.3.3 2.3.4 2.3.5 2.3.6 2.3.7 2.4 2.5 2.6 2.7' },
     { id: 'prohibitory', title: 'Արգելող նշաններ', codes: '3.1 3.2 3.3 3.4 3.5 3.6 3.7 3.8 3.9 3.10 3.11 3.12 3.13 3.14 3.15 3.16 3.17.1 3.17.2 3.17.3 3.18.1 3.18.2 3.19 3.20 3.21 3.22 3.23 3.24 3.25 3.26 3.27 3.28 3.29 3.30 3.31 3.32 3.33' },
     { id: 'mandatory', title: 'Թելադրող նշաններ', codes: '4.1.1 4.1.2 4.1.3 4.1.4 4.1.5 4.1.6 4.2.1 4.2.2 4.2.3 4.3 4.4 4.5 4.6 4.7 4.8.1 4.8.2 4.8.3' },
     { id: 'special', title: 'Հատուկ թելադրանքի նշաններ', codes: '5.1 5.2 5.3 5.4 5.5 5.6 5.7.1 5.7.2 5.8 5.9 5.10 5.11 5.12 5.13.1 5.13.2 5.14 5.15.1 5.15.2 5.15.2.1 5.15.2.2 5.15.2.3 5.15.3 5.15.3.1 5.15.4 5.15.4.1 5.15.5 5.15.6 5.15.7 5.15.7.1 5.15.7.2 5.15.8 5.16 5.17 5.18 5.19.1 5.19.2 5.20 5.21 5.22 5.23.1 5.23.2 5.24.1 5.24.2 5.25 5.26 5.27 5.28 5.29 5.30 5.31 5.32 5.33 5.34' },
     { id: 'information', title: 'Տեղեկատվության նշաններ', codes: '6.1 6.2 6.3.1 6.3.2 6.4 6.5 6.6 6.7 6.8.1 6.8.2 6.8.3 6.9 6.9.1 6.9.1.15 6.9.15 6.9.2 6.9.2.2 6.9.2.3 6.9.3 6.10.1 6.10.1.2 6.10.1.2.3 6.10.1.2.4 6.10.1.2.5 6.10.2 6.10.2.1 6.11.1 6.11.2 6.11.3 6.12 6.12.1 6.13 6.14.1 6.14.2 6.14.2.1 6.15.1 6.15.2 6.15.3 6.16 6.17 6.18.1 6.18.2 6.18.3 6.19.1 6.19.2 6.20.1 6.20.2 6.21.1' },
     { id: 'service', title: 'Սպասարկման նշաններ', codes: '7.1 7.2 7.3 7.4 7.5 7.6 7.7 7.8 7.9 7.10 7.11 7.12 7.13 7.14 7.15 7.16 7.17 7.18 7.19 7.20' },
-    { id: 'supplementary', title: 'Լրացուցիչ տեղեկատվության ցուցանակներ', codes: '8.1.1 8.1.2 8.1.3 8.1.4 8.2.1 8.2.2 8.2.3 8.2.4 8.2.5 8.2.6 8.3.1 8.3.2 8.3.3 8.4.1 8.4.2 8.4.3 8.4.4 8.4.5 8.4.6 8.4.7 8.4.8 8.5.1 8.5.2 8.5.3 8.5.4 8.5.5 8.5.6 8.5.7 8.6.1 8.6.2 8.6.3 8.6.4 8.6.5 8.6.6 8.6.7 8.6.8 8.6.9 8.7 8.8 8.9 8.10 8.11 8.12 8.13 8.14 8.15 8.16 8.17 8.18 8.19 8.20.1 8.20.2 8.21.1 8.21.2 8.21.3 8.22.1 8.22.2 8.22.3' },
+    { id: 'supplementary', title: 'Լրացուցիչ տեղեկատվության ցուցանակներ', codes: '8.1.1 8.1.2 8.1.3 8.1.4 8.2.1 8.2.2 8.2.3 8.2.4 8.2.5 8.2.6 8.3.1 8.3.2 8.3.3 8.4.1 8.4.2 8.4.3 8.4.4 8.4.5 8.4.6 8.4.7 8.4.8 8.5.1 8.5.2 8.5.3 8.5.4 8.5.5 8.5.6 8.5.7 8.6.1 8.6.2 8.6.3 8.6.4 8.6.5 8.6.6 8.6.7 8.6.8 8.6.9 8.7 8.8 8.9 8.10 8.11 8.12 8.13 8.14 8.15 8.16 8.17 8.18 8.19 8.20.1 8.20.2 8.21.1 8.22.1 8.22.2 8.22.3' },
     { id: 'recognition', title: 'Տրանսպորտային միջոցների ճանաչման նշաններ', codes: 'tsr-9.1 tsr-9.2 tsr-9.3 tsr-9.4 tsr-9.5 tsr-9.6 tsr-9.7 tsr-9.8 tsr-9.10 tsr-9.11 tsr-9.12 tsr-9.13' }
 ];
 
@@ -413,8 +413,6 @@ const signNameByCode = {
     '8.20.1': 'Տրանսպորտային միջոցի սայլակի տեսակը',
     '8.20.2': 'Տրանսպորտային միջոցի սայլակի տեսակը',
     '8.21.1': 'Ընդհանուր օգտագործման տրանսպորտային միջոցի տեսակը',
-    '8.21.2': 'Ընդհանուր օգտագործման տրանսպորտային միջոցի տեսակը',
-    '8.21.3': 'Ընդհանուր օգտագործման տրանսպորտային միջոցի տեսակը',
     '8.22.1': 'Խոչընդոտ',
     '8.22.2': 'Խոչընդոտ',
     '8.22.3': 'Խոչընդոտ'
@@ -453,53 +451,41 @@ window.getRoadSignEntries = function () {
     return roadSignsData.map(({ code, title }) => ({ code, title }));
 };
 
-function getRoadSignExplanation(sign) {
-    const explanations = {
-        warning: `Նախազգուշացնում է «${sign.title}» վտանգի կամ ճանապարհի առանձնահատկության մասին։ Մոտեցեք զգուշությամբ և ընտրեք անվտանգ արագություն։`,
-        priority: `Սահմանում է «${sign.title}» առավելության կամ ճանապարհը զիջելու կարգը։ Հետևեք նշանին և հաշվի առեք մյուս մասնակիցներին։`,
-        prohibitory: `«${sign.title}» նշանը սահմանափակում կամ արգելում է նշանի վրա նշված երթևեկությունը կամ գործողությունը։`,
-        mandatory: `«${sign.title}» նշանը ցույց է տալիս վարորդի համար պարտադիր երթևեկության ուղղությունը կամ կարգը։`,
-        special: `«${sign.title}» նշանը սահմանում է ճանապարհի կամ երթևեկության հատուկ ռեժիմը։`,
-        information: `«${sign.title}» նշանը տեղեկություն է տալիս ճանապարհի, ուղղության կամ երթևեկության կազմակերպման մասին։`,
-        service: `«${sign.title}» նշանը տեղեկացնում է ճանապարհին հասանելի ծառայության կամ օբյեկտի մասին։`,
-        supplementary: `«${sign.title}» լրացուցիչ ցուցանակը հստակեցնում է այն նշանի ազդեցությունը, որի հետ տեղադրված է։`,
-        recognition: `«${sign.title}» նշանը տեղեկացնում է տրանսպորտային միջոցի ճանաչման կամ առանձնահատկության մասին։`
-    };
-    return explanations[sign.cat] || `Նշանի նշանակությունը՝ ${sign.title}։`;
-}
-
 window.showRoadSignByCode = function (code) {
     const sign = roadSignsData.find(item => item.code === code);
     if (!sign) {
         showToast('Նշանը չի գտնվել', `Կոդ ${code}-ով նշանը չկա ճանապարհային նշանների բազայում։`, false);
         return;
     }
+    if (!window.roadSignDetails?.[code]?.description?.trim()) return;
 
     let dialog = document.getElementById('road-sign-preview-dialog');
     if (!dialog) {
         dialog = document.createElement('dialog');
         dialog.id = 'road-sign-preview-dialog';
-        dialog.className = 'w-[min(92vw,28rem)] rounded-2xl border border-neon-500/30 bg-cardBg p-0 text-white shadow-2xl backdrop:bg-black/70';
+        dialog.className = 'w-[min(90vw,34rem)] max-h-[calc(100dvh-2rem)] overflow-hidden rounded-2xl border border-neon-500/30 bg-cardBg p-0 text-white shadow-2xl backdrop:bg-black/70';
+        dialog.setAttribute('aria-labelledby', 'road-sign-preview-title');
 
         const content = document.createElement('div');
-        content.className = 'space-y-4 p-5';
+        content.className = 'max-h-[calc(100dvh-2rem)] space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-6';
         const heading = document.createElement('div');
         heading.className = 'flex items-start justify-between gap-4';
         const title = document.createElement('h2');
         title.id = 'road-sign-preview-title';
-        title.className = 'text-lg font-bold text-white';
+        title.className = 'text-lg font-bold text-white sm:text-xl';
         const closeButton = document.createElement('button');
         closeButton.type = 'button';
-        closeButton.className = 'rounded-lg px-3 py-1 text-gray-300 hover:bg-white/10 hover:text-white';
+        closeButton.className = 'shrink-0 rounded-lg border border-gray-700 px-3 py-2 text-sm text-gray-300 transition hover:border-neon-500/50 hover:bg-white/10 hover:text-white';
         closeButton.textContent = 'Փակել';
+        closeButton.setAttribute('aria-label', 'Փակել ճանապարհային նշանի տեղեկությունը');
         closeButton.addEventListener('click', () => dialog.close());
         heading.append(title, closeButton);
 
         const imageBox = document.createElement('div');
-        imageBox.className = 'flex min-h-48 items-center justify-center rounded-xl bg-white p-4';
+        imageBox.className = 'flex min-h-52 items-center justify-center rounded-xl bg-white p-3 sm:min-h-72';
         const image = document.createElement('img');
         image.id = 'road-sign-preview-image';
-        image.className = 'max-h-64 max-w-full object-contain';
+        image.className = 'max-h-[48vh] max-w-full object-contain';
         const fallback = document.createElement('span');
         fallback.id = 'road-sign-preview-fallback';
         fallback.className = 'hidden font-mono text-3xl font-black text-gray-500';
@@ -509,11 +495,11 @@ window.showRoadSignByCode = function (code) {
         });
         imageBox.append(image, fallback);
 
-        const description = document.createElement('p');
-        description.id = 'road-sign-preview-description';
-        description.className = 'text-sm leading-relaxed text-gray-300';
-        content.append(heading, imageBox);
-        content.append(description);
+        const details = document.createElement('div');
+        details.id = 'road-sign-preview-details';
+        details.className = 'space-y-4';
+
+        content.append(heading, imageBox, details);
         dialog.appendChild(content);
         dialog.addEventListener('click', event => {
             if (event.target === dialog) dialog.close();
@@ -524,13 +510,24 @@ window.showRoadSignByCode = function (code) {
     const title = document.getElementById('road-sign-preview-title');
     const image = document.getElementById('road-sign-preview-image');
     const fallback = document.getElementById('road-sign-preview-fallback');
+    const details = document.getElementById('road-sign-preview-details');
     title.textContent = `${sign.code}. ${sign.title}`;
-    document.getElementById('road-sign-preview-description').textContent = getRoadSignExplanation(sign);
     image.classList.remove('hidden');
     fallback.classList.add('hidden');
     fallback.textContent = sign.code;
     image.alt = `${sign.title} (${sign.code})`;
     image.src = sign.image;
+    const signDetails = window.roadSignDetails?.[sign.code] || {};
+    const descriptionBox = document.createElement('section');
+    descriptionBox.className = 'rounded-xl border border-gray-800 bg-black/20 p-4';
+    const descriptionTitle = document.createElement('h3');
+    descriptionTitle.className = 'mb-2 text-sm font-bold text-neon-400';
+    descriptionTitle.textContent = 'Նկարագրություն';
+    const description = document.createElement('p');
+    description.className = 'whitespace-pre-wrap text-sm leading-relaxed text-gray-300';
+    description.textContent = signDetails.description?.trim() || 'Նկարագրությունը դեռ լրացված չէ։';
+    descriptionBox.append(descriptionTitle, description);
+    details.replaceChildren(descriptionBox);
     dialog.showModal();
 };
 
@@ -557,17 +554,25 @@ function initRoadSigns(filter = activeSignCategory, searchQuery = '') {
 
     filtered.forEach(sign => {
         const card = document.createElement('article');
-        card.className = 'group rounded-2xl border border-gray-800 bg-cardBg p-3 sm:p-4 shadow-lg transition duration-200 hover:-translate-y-1 hover:border-neon-500/50 hover:shadow-neon-500/5';
-        card.tabIndex = 0;
-        card.setAttribute('role', 'button');
-        card.setAttribute('aria-label', `${sign.code}. ${sign.title}՝ բացել տեղեկությունը`);
-        card.addEventListener('click', () => window.showRoadSignByCode(sign.code));
-        card.addEventListener('keydown', event => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                window.showRoadSignByCode(sign.code);
-            }
-        });
+        const hasDescription = Boolean(window.roadSignDetails?.[sign.code]?.description?.trim());
+        card.className = hasDescription
+            ? 'group cursor-pointer rounded-2xl border border-gray-800 bg-cardBg p-3 sm:p-4 shadow-lg transition duration-200 hover:-translate-y-1 hover:border-neon-500/50 hover:shadow-neon-500/5'
+            : 'group rounded-2xl border border-gray-800 bg-cardBg p-3 sm:p-4 shadow-lg';
+        if (hasDescription) {
+            card.tabIndex = 0;
+            card.setAttribute('role', 'button');
+            card.setAttribute('aria-label', `${sign.code}. ${sign.title}՝ բացել նկարագրությունը`);
+            card.addEventListener('click', () => window.showRoadSignByCode(sign.code));
+            card.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    window.showRoadSignByCode(sign.code);
+                }
+            });
+        } else {
+            card.setAttribute('aria-disabled', 'true');
+            card.setAttribute('aria-label', `${sign.code}. ${sign.title}՝ նկարագրությունը լրացված չէ`);
+        }
 
         const heading = document.createElement('div');
         heading.className = 'flex items-center justify-between gap-2';
